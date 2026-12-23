@@ -1,0 +1,61 @@
+# Fabrication/production outputs (regenerated from the KiCad project by the
+# Fabrication Toolkit: gerbers, drill, BOM, CPL, zips)
+production/
+
+# KiCad local history snapshots (contains its own nested .git repo)
+.history/
+
+# KiCad lock files
+*.lck
+~*.lck
+
+# KiCad backups and autosaves
+*-backups/
+_restore_backup*/
+*.bak
+*-bak
+*.000
+_autosave-*
+*.tmp
+\#auto_saved_files#
+
+# KiCad local project settings (machine-specific: open layers, window state)
+*.kicad_prl
+
+# KiCad caches
+fp-info-cache
+*.kicad_sym-bak
+
+# Exported/plotted artifacts that are regenerated on demand
+*.gbr
+*.gbrjob
+*.drl
+*-drl_map.*
+*.pos
+*-erc.rpt
+*-drc.rpt
+*.rpt
+
+# Python / MicroPython build cruft
+__pycache__/
+*.py[cod]
+*.mpy
+build/
+*.uf2
+*.gpfw
+*.elf
+*.bin
+*.hex
+*.map
+.pytest_cache/
+.ruff_cache/
+.venv/
+sysconfig.json
+
+# Editor/OS cruft
+*~
+*.swp
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

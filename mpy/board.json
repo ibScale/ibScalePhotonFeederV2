@@ -1,0 +1,16 @@
+{
+    "deploy": [],
+    "docs": "",
+    "features": [
+        "Dual-core",
+        "Internal Flash",
+        "USB",
+        "30-GPIO"
+    ],
+    "images": [],
+    "mcu": "rp2354",
+    "product": "ibScalePhotonFeederV2",
+    "thumbnail": "",
+    "url": "https://github.com/ibScale/ibScalePhotonFeederV2",
+    "vendor": "ibScale"
+}

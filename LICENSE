@@ -1,0 +1,16 @@
+# Licensing
+
+This repository contains both open-source hardware and open-source firmware, licensed separately as follows:
+
+- **Firmware (`mpy/`):** Licensed under the **GNU General Public License, version 3 only (GPL-3.0-only)**.
+  See [`mpy/LICENSE`](mpy/LICENSE) for the full license text.
+  - PIO state-machine programs in `mpy/firmware/hal/encoder.py` and `mpy/firmware/hal/onewire.py` are derived from `pico-examples` (copyright Raspberry Pi (Trading) Ltd. and mjcross respectively) and stay under BSD-3-Clause; see [`mpy/LICENSE.BSD-3-Clause.txt`](mpy/LICENSE.BSD-3-Clause.txt).
+  - The Pico SDK board header `mpy/photonfeederrp2350.h` is licensed under BSD-3-Clause, matching the Pico SDK that includes it.
+
+- **Hardware (`pcb/`):** Licensed under the **CERN Open Hardware Licence Version 2 - Strongly Reciprocal (CERN-OHL-S-2.0)**.
+  See [`pcb/LICENSE`](pcb/LICENSE) for the full license text.
+  - `pcb/library/3D/RP2354A.step` is copyright Raspberry Pi Ltd under the MIT license; see [`pcb/library/3D/RP2354A.LICENSE.txt`](pcb/library/3D/RP2354A.LICENSE.txt).
+
+- **Third-Party Submodules (`vendor/`):** Each submodule under `vendor/` (including `vendor/micropython`) is governed by its own upstream license.
+
+Copyright (C) 2026 ibScale.

@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: mpy
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest==9.* ruff==0.17.*
+      - run: ruff check
+      - run: python -m pytest tests
+
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake pkg-config libusb-1.0-0-dev \
+            gcc-arm-none-eabi libnewlib-arm-none-eabi
+      - name: Build firmware
+        run: ./build.sh
+      - name: Collect release files
+        run: |
+          mkdir dist
+          cp build/PhotonFeederRP2350/{factory.uf2,firmware.uf2,firmware.gpfw,THIRD_PARTY_LICENSES.txt} dist/
+          cp LICENSE LICENSE.BSD-3-Clause.txt dist/
+          cd dist && sha256sum -- * > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: mpy/dist/
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check that the tag matches the firmware version
+        run: |
+          version="$(sed -nE 's/^__version__ = "([^"]+)".*/\1/p' firmware/__init__.py)"
+          if [ "v${version}" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match firmware version ${version}" >&2
+            exit 1
+          fi
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware
+          path: mpy/dist
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist/* --draft --verify-tag \
+            --title "Firmware ${GITHUB_REF_NAME}" \
+            --notes "See CHANGELOG.md for what changed. Source code: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/tree/${GITHUB_REF_NAME}"

@@ -1,0 +1,55 @@
+{
+  "version": [1, 0],
+  "unpartitioned": {
+    "families": ["absolute"],
+    "permissions": {
+      "secure": "rw",
+      "nonsecure": "rw",
+      "bootloader": "rw"
+    }
+  },
+  "partitions": [
+    {
+      "name": "Firmware A",
+      "id": 0,
+      "start": "4K",
+      "size": "896K",
+      "families": ["rp2350-arm-s"],
+      "permissions": {
+        "secure": "rw",
+        "nonsecure": "r",
+        "bootloader": "rw"
+      },
+      "ignored_during_riscv_boot": true
+    },
+    {
+      "name": "Firmware B",
+      "id": 1,
+      "start": "900K",
+      "size": "896K",
+      "families": ["rp2350-arm-s"],
+      "permissions": {
+        "secure": "rw",
+        "nonsecure": "r",
+        "bootloader": "rw"
+      },
+      "link": ["a", 0],
+      "ignored_during_riscv_boot": true
+    },
+    {
+      "name": "LittleFS",
+      "id": "0x626c6f636b646576",
+      "start": "1796K",
+      "size": "248K",
+      "families": ["data"],
+      "permissions": {
+        "secure": "rw",
+        "nonsecure": "rw",
+        "bootloader": "rw"
+      },
+      "ignored_during_arm_boot": true,
+      "ignored_during_riscv_boot": true,
+      "no_reboot_on_uf2_download": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Linter settings: real errors only (pyflakes, syntax, import placement), no style rules.
+line-length = 120
+extend-exclude = ["build"]
+
+# Names that exist without an import.
+builtins = [
+    # rp2.asm_pio instructions and operands
+    "block", "in_", "invert", "isr", "jmp", "label", "mov", "noblock", "nop", "not_x", "not_y",
+    "null", "osr", "out", "pc", "pins", "pull", "push", "wrap", "wrap_target", "x", "x_dec", "y",
+    "y_dec",
+    # MicroPython viper pointer types
+    "ptr8", "ptr32",
+    # manifest.py functions
+    "include", "module", "package",
+]
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
+
+[lint.per-file-ignores]
+"firmware/main.py" = ["E402"]    # the version comes first so build.sh and the banner can find it
