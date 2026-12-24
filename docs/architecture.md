@@ -61,7 +61,7 @@ The RP2354A provides `520 KB` of SRAM and `2 MB` of stacked flash managed by a s
 | Flash Range | Size | Partition | Purpose |
 |:--|:--|:--|:--|
 | `0x000000`–`0x000FFF` | `4 KB` | Slot `0` | Singleton `PICOBIN` partition table |
-| `0x001000`–`0x0E0FFF` | `896 KB` | Partition `0` | Firmware A native RP2350 ARM Secure image |
+| `0x001000`–`0x0E0FFF` | `896 KB` | Partition `0` | Firmware A: RP2350 Arm image (`rp2350-arm-s`, runs in the CPU's Secure state; not signed) |
 | `0x0E1000`–`0x1C0FFF` | `896 KB` | Partition `1` | Firmware B linked A/B partner |
 | `0x1C1000`–`0x1FEFFF` | `248 KB` | Partition `2` | LittleFS data for `/sysconfig.json` and `/ota/*` |
 | `0x1FF000`–`0x1FFFFF` | `4 KB` | Unpartitioned | Unused on the A4-stepping RP2354A this board targets. Kept free for the RP2350-E10 UF2 workaround block, which only A2 silicon writes |
