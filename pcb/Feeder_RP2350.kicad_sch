@@ -10496,6 +10496,12 @@
 		(uuid "5043c7a8-5c5c-4edf-a2d3-e5b2c2647370")
 	)
 	(junction
+		(at 55.88 124.46)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "51f8c154-ef32-441d-96c0-0fb0eb6d6699")
+	)
+	(junction
 		(at 314.96 158.75)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -10658,6 +10664,12 @@
 		(uuid "7c4a2121-f8ce-481e-b495-6979ea20a1e3")
 	)
 	(junction
+		(at 66.04 165.1)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7c4d90d1-42f0-414f-8c8a-42e801528c25")
+	)
+	(junction
 		(at 132.08 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -10668,6 +10680,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7ff1feb4-59d4-44aa-a7c9-0c32d34d498f")
+	)
+	(junction
+		(at 55.88 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8564d53d-be14-4591-bace-14b8ad429044")
 	)
 	(junction
 		(at 154.94 251.46)
@@ -10848,6 +10866,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c4e0ade3-b030-4edd-b714-75018cf4c51b")
+	)
+	(junction
+		(at 66.04 121.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c58c0ae8-c406-4f2d-b470-3d7222de61b6")
 	)
 	(junction
 		(at 91.44 35.56)
@@ -11667,6 +11691,16 @@
 	)
 	(wire
 		(pts
+			(xy 55.88 124.46) (xy 55.88 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34bcbe40-b330-475a-8923-92a3fd91b11e")
+	)
+	(wire
+		(pts
 			(xy 314.96 120.65) (xy 309.88 120.65)
 		)
 		(stroke
@@ -12297,6 +12331,16 @@
 	)
 	(wire
 		(pts
+			(xy 66.04 124.46) (xy 66.04 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7dbacdda-a1a8-41cc-8446-38ffdebba7bd")
+	)
+	(wire
+		(pts
 			(xy 132.08 248.92) (xy 154.94 248.92)
 		)
 		(stroke
@@ -12314,6 +12358,16 @@
 			(type default)
 		)
 		(uuid "85da5204-d96c-46f7-a9de-7adbe9761a2e")
+	)
+	(wire
+		(pts
+			(xy 60.96 124.46) (xy 66.04 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "871d0448-d7b4-48a5-9f98-4b870f72879d")
 	)
 	(wire
 		(pts
@@ -12354,6 +12408,16 @@
 			(type default)
 		)
 		(uuid "8a58d1db-0d5a-4021-9bd5-8a11beb08490")
+	)
+	(wire
+		(pts
+			(xy 55.88 167.64) (xy 55.88 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a682508-98f2-476a-af1c-e2c1001d379b")
 	)
 	(wire
 		(pts
@@ -13177,6 +13241,16 @@
 	)
 	(wire
 		(pts
+			(xy 60.96 167.64) (xy 66.04 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7af7b74-960d-44a0-a455-1a59be558fb1")
+	)
+	(wire
+		(pts
 			(xy 320.04 113.03) (xy 309.88 113.03)
 		)
 		(stroke
@@ -13194,6 +13268,16 @@
 			(type default)
 		)
 		(uuid "eb117b63-76cb-4dac-b74f-922c262f2bec")
+	)
+	(wire
+		(pts
+			(xy 66.04 167.64) (xy 66.04 165.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eb2daa95-5335-43c3-90d1-ad6ee0a73431")
 	)
 	(wire
 		(pts
@@ -16612,8 +16696,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 236.22 193.04 270)
-		(mirror x)
+		(at 236.22 193.04 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21732,7 +21815,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ibScale:PTCFVTR"
+		(property "Footprint" "ibScale:SKTDLDE010"
 			(at 236.22 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -21743,7 +21826,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://tech.alpsalpine.com/cms.media/product_spec_sktdlde010_en_f6b507aa69.pdf"
 			(at 236.22 210.82 0)
 			(hide yes)
 			(show_name no)
@@ -21765,7 +21848,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Diptronics"
+		(property "Manufacturer_Name" "Alps Alpine"
 			(at 236.22 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -21776,7 +21859,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part" "PTCF-V-T/R"
+		(property "Manufacturer_Part" "SKTDLDE010"
 			(at 236.22 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -21798,7 +21881,7 @@
 				)
 			)
 		)
-		(property "Mouser" "113-PTCF-V-T/R"
+		(property "Mouser" "688-SKTDLDE010"
 			(at 236.22 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -21809,7 +21892,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C240298"
+		(property "LCSC" "C115365"
 			(at 236.22 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -21820,7 +21903,7 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
+		(property "DigiKey" "4809-SKTDLDE010CT-ND"
 			(at 236.22 215.9 0)
 			(hide yes)
 			(show_name no)
@@ -24498,7 +24581,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ibScale:PTCFVTR"
+		(property "Footprint" "ibScale:SKTDLDE010"
 			(at 236.22 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -24509,7 +24592,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://tech.alpsalpine.com/cms.media/product_spec_sktdlde010_en_f6b507aa69.pdf"
 			(at 236.22 185.42 0)
 			(hide yes)
 			(show_name no)
@@ -24531,7 +24614,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Diptronics"
+		(property "Manufacturer_Name" "Alps Alpine"
 			(at 236.22 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -24542,7 +24625,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part" "PTCF-V-T/R"
+		(property "Manufacturer_Part" "SKTDLDE010"
 			(at 236.22 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -24564,7 +24647,7 @@
 				)
 			)
 		)
-		(property "Mouser" "113-PTCF-V-T/R"
+		(property "Mouser" "688-SKTDLDE010"
 			(at 236.22 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -24575,7 +24658,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C240298"
+		(property "LCSC" "C115365"
 			(at 236.22 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -24586,7 +24669,7 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
+		(property "DigiKey" "4809-SKTDLDE010CT-ND"
 			(at 236.22 190.5 0)
 			(hide yes)
 			(show_name no)
@@ -30380,7 +30463,8 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 243.84 165.1 90)
+		(at 243.84 165.1 270)
+		(mirror x)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -30388,7 +30472,6 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "7bc23f35-8359-46ed-8bc7-096eedea084f")
 		(property "Reference" "R24"
 			(at 243.84 160.02 90)
@@ -34646,6 +34729,206 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
+		(at 58.42 124.46 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9ed158c7-cb2c-4a9f-a0b6-12d2297c2fda")
+		(property "Reference" "C46"
+			(at 58.42 128.778 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 58.42 131.318 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-1344-1-ND"
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Yageo"
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part" "CC0603KRX7R9BB104"
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "603-CC603KRX7R9BB104"
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vendor_Name" ""
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" ""
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Rating" ""
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" ""
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 58.42 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30d77e62-95c2-4ff6-a3ea-69a62e7a5b6a")
+		)
+		(pin "2"
+			(uuid "a8862f7c-203e-4a9a-9951-b381399633ae")
+		)
+		(instances
+			(project "Feeder_RP2350"
+				(path "/347227a4-c111-4502-b3dd-e4a4bce3fd36"
+					(reference "C46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
 		(at 322.58 102.87 270)
 		(mirror x)
 		(unit 1)
@@ -35341,7 +35624,7 @@
 				)
 			)
 		)
-		(property "Footprint" "ibScale:PTCFVTR"
+		(property "Footprint" "ibScale:SKTDLDE010"
 			(at 236.22 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -35352,7 +35635,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/catalog/specsheets/dipt-s-a0011298809-1.pdf"
+		(property "Datasheet" "https://tech.alpsalpine.com/cms.media/product_spec_sktdlde010_en_f6b507aa69.pdf"
 			(at 236.22 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -35374,7 +35657,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Diptronics"
+		(property "Manufacturer_Name" "Alps Alpine"
 			(at 236.22 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -35385,7 +35668,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part" "PTCF-V-T/R"
+		(property "Manufacturer_Part" "SKTDLDE010"
 			(at 236.22 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -35407,7 +35690,7 @@
 				)
 			)
 		)
-		(property "Mouser" "113-PTCF-V-T/R"
+		(property "Mouser" "688-SKTDLDE010"
 			(at 236.22 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -35418,7 +35701,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C240298"
+		(property "LCSC" "C115365"
 			(at 236.22 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -35429,7 +35712,7 @@
 				)
 			)
 		)
-		(property "DigiKey" ""
+		(property "DigiKey" "4809-SKTDLDE010CT-ND"
 			(at 236.22 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -41342,7 +41625,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 55.88 121.92 0)
+		(at 55.88 124.46 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -41350,10 +41633,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "d70d4321-bc90-48cb-bea7-65284c4c6c53")
 		(property "Reference" "#PWR013"
-			(at 55.88 128.27 0)
+			(at 49.53 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41364,7 +41646,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 55.88 127 0)
+			(at 50.038 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -41374,7 +41656,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 55.88 121.92 0)
+			(at 55.88 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41385,7 +41667,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 121.92 0)
+			(at 55.88 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41396,7 +41678,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 55.88 121.92 0)
+			(at 55.88 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42274,7 +42556,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 55.88 165.1 0)
+		(at 55.88 167.64 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -42282,10 +42564,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "e841a3f0-34ff-452e-a3e0-5d4e2ece6b3a")
 		(property "Reference" "#PWR014"
-			(at 55.88 171.45 0)
+			(at 49.53 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42296,7 +42577,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 55.88 170.18 0)
+			(at 50.038 167.64 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -42306,7 +42587,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 55.88 165.1 0)
+			(at 55.88 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42317,7 +42598,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 165.1 0)
+			(at 55.88 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -42328,7 +42609,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 55.88 165.1 0)
+			(at 55.88 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -43346,6 +43627,206 @@
 			(project "Feeder_RP2350"
 				(path "/347227a4-c111-4502-b3dd-e4a4bce3fd36"
 					(reference "#PWR029")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 58.42 167.64 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f28ef5a8-ff99-4093-bbe2-3d8c03258f21")
+		(property "Reference" "C45"
+			(at 58.42 171.958 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100n"
+			(at 58.42 174.498 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor, small symbol"
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey" "311-1344-1-ND"
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C14663"
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Yageo"
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part" "CC0603KRX7R9BB104"
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "603-CC603KRX7R9BB104"
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Vendor_Name" ""
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" ""
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Rating" ""
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" ""
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" ""
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" ""
+			(at 58.42 167.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "dff60604-c3bd-4a46-92ee-c9e0872ea66b")
+		)
+		(pin "2"
+			(uuid "402544f7-a7f1-411b-8fe6-26087536fa82")
+		)
+		(instances
+			(project "Feeder_RP2350"
+				(path "/347227a4-c111-4502-b3dd-e4a4bce3fd36"
+					(reference "C45")
 					(unit 1)
 				)
 			)

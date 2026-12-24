@@ -60,3 +60,9 @@
 	(severity warning)
 	(constraint track_width (min 0.185mm) (opt 0.1933mm) (max 0.2mm))
 	(constraint diff_pair_gap (min 0.24mm) (opt 0.25mm) (max 0.26mm)))
+
+# SW1/SW2/SW3 (SKTDLDE010) sit at the board edge so the stem reaches the case button.
+# Their guide tabs need plated holes there; JLC allows 0.2 mm copper to a routed edge.
+(rule "SKTDLDE010 guide tabs to board edge"
+	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && (A.memberOfFootprint('SW1') || A.memberOfFootprint('SW2') || A.memberOfFootprint('SW3'))")
+	(constraint edge_clearance (min 0.2mm)))
