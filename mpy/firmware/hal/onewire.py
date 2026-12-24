@@ -16,7 +16,7 @@
 #   reset_bus: 480 us low, release, sample presence at ~70 us, push the pin level, wait out the
 #              rest of the 960 us reset/presence sequence.
 #   fetch_bit: one time slot per OSR bit (autopull, 8 bits, LSB first). '1' = 6 us low then
-#              released, bus sampled at ~15 us; '0' = 60 us low. Every slot shifts the sampled
+#              released, bus sampled at ~13 us; '0' = 60 us low. Every slot shifts the sampled
 #              (or written 0) bit into the ISR, autopushed per byte, so writing 0xFF reads a byte.
 #
 # A reset is started by exec'ing a jump to reset_bus, i.e. the program's load offset, which
@@ -35,9 +35,12 @@ except ImportError:
     Pin = None
 
 _PROG_OFFSET_PIO0 = 1           # rp2 program object: [data, offset PIO0, offset PIO1, offset PIO2, ...]
+_STRONG_PULLUP_ON = 0xF001      # set(pins, 1).side(1): drive pin actively high
+_STRONG_PULLUP_OFF = 0xE000     # set(pins, 0).side(0): output latch 0, release to open-drain
 
 if rp2 is not None and hasattr(rp2, "asm_pio"):
     @rp2.asm_pio(
+        set_init=rp2.PIO.IN_LOW,
         sideset_init=rp2.PIO.IN_LOW,
         side_pindir=True,
         in_shiftdir=rp2.PIO.SHIFT_RIGHT,
@@ -64,8 +67,8 @@ if rp2 is not None and hasattr(rp2, "asm_pio"):
         label("fetch_bit")
         out(x, 1).side(0)                           # next bit to send (stalls released when idle)
         jmp(not_x, "send_0").side(1)[5]             # bus low 6 us
-        set(x, 2).side(0)[8]                        # '1': release, sample at ~15 us
-        in_(pins, 1).side(0)[4]
+        set(x, 2).side(0)[6]                        # '1': release, sample at ~13 us (< 15 us t_MSR max)
+        in_(pins, 1).side(0)[6]
         label("loop_e")
         jmp(x_dec, "loop_e").side(0)[15]            # end of the slot
         jmp("fetch_bit").side(0)
@@ -110,6 +113,17 @@ class OneWirePIO:
             self.sm = None
         if Pin is not None:
             Pin(self.pin_num, Pin.IN)               # release the bus
+
+    def power_hold_ms(self, duration_ms):
+        """Drive the bus actively high for duration_ms (EEPROM tPROG strong pull-up), then release."""
+        if self.sm is None:
+            time.sleep_ms(duration_ms)
+            return
+        self.sm.exec(_STRONG_PULLUP_ON)
+        try:
+            time.sleep_ms(duration_ms)
+        finally:
+            self.sm.exec(_STRONG_PULLUP_OFF)
 
     def _flush(self):
         while self.sm.rx_fifo():

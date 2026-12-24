@@ -106,3 +106,76 @@ def test_console_save_says_when_motion_settings_are_not_applied(config, busy, mo
     assert ("NOT active" in "".join(output)) is busy
     assert motion.loads == (0 if busy else 1)
     assert motion.lease is None
+
+
+def test_heartbeat_preserves_latched_move_fault_led_until_reinit(config):
+    from firmware.app import packetizer as pkt
+    from firmware.app.photon import Photon
+    from firmware.base.feeder_id import FeederId
+
+    class FakeLed:
+        def __init__(self):
+            self.state = "ready"
+            self.blinking = False
+
+        def set_state(self, state, blink=False):
+            self.state = state
+            self.blinking = blink
+
+    class FakeSensors:
+        def __init__(self):
+            self.vdc_ok = False
+            self.v10_ok = True
+            self.temp = 25.0
+
+        def is_vdc_valid(self):
+            return self.vdc_ok
+
+        def read_vdc(self):
+            return 24.0 if self.vdc_ok else 5.0
+
+        def is_10v_valid(self):
+            return self.v10_ok
+
+        def read_10v(self):
+            return 9.85
+
+        def read_temp(self):
+            return self.temp
+
+    class DummyRS485:
+        def set_address_filter(self, _a):
+            pass
+
+        def send_packet(self, *_a):
+            return True
+
+    class AppFakeMotion:
+        lease_owner = None
+
+        def reseed(self):
+            pass
+
+    config.set("system.slot_id", 5)
+    ident = FeederId(config)
+    ident.start()
+    led = FakeLed()
+    sensors = FakeSensors()
+    photon = Photon(config, DummyRS485(), AppFakeMotion(), ident, status_led=led)
+    photon.initialized = True
+    photon.last_status = pkt.RESP_COULDNT_REACH
+    app = FeederApp(FakeContext(config, sensors=sensors, status_led=led, photon=photon))
+
+    # Transient supervisor fault blinks red
+    app._on_heartbeat()
+    assert led.state == "fault" and led.blinking is True
+
+    # Clearing supervisor fault keeps solid red while move fault is latched
+    sensors.vdc_ok = True
+    app._on_heartbeat()
+    assert led.state == "fault" and led.blinking is False
+
+    # Re-initializing clears last_status and restores ready LED
+    photon._h_initialize(5, 0, 1, pkt.CMD_INITIALIZE_FEEDER, bytes(photon.uuid))
+    assert photon.last_status == pkt.RESP_OK
+    assert led.state == "ready" and led.blinking is False

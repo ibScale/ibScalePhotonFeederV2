@@ -89,3 +89,49 @@ def test_motor_pwm_must_give_a_5khz_control_rate(config, pwm_hz):
     with pytest.raises(ValueError):
         config.set("hardware.motors.pwm_hz", pwm_hz)
     config.set("hardware.motors.pwm_hz", 20000)
+
+
+def test_peel_min_pct_cannot_exceed_max_pct(config, tmp_path):
+    config.set("motion.peel.max_pct", 50)
+    with pytest.raises(ValueError):
+        config.set("motion.peel.min_pct", 51)
+    with pytest.raises(ValueError):
+        config.set("motion.peel.min_pct", 60)
+    config.set("motion.peel.min_pct", 50)
+    with pytest.raises(ValueError):
+        config.set("motion.peel.max_pct", 49)
+
+    path = tmp_path / "sysconfig.json"
+    path.write_text(json.dumps({
+        "_version": CONFIG_VERSION,
+        "motion": {"peel": {"min_pct": 80, "max_pct": 40}},
+    }))
+    loaded = SysConfig(config_path=str(path))
+    assert loaded.load() is True
+    assert loaded.require("motion.peel.min_pct") == 6
+    assert loaded.require("motion.peel.max_pct") == 100
+    assert "motion.peel.min_pct" in loaded.dropped
+    assert "motion.peel.max_pct" in loaded.dropped
+
+
+def test_output_encoder_clk_hz_capped_at_4mhz(config):
+    config.set("hardware.output_encoder.clk_hz", 4000000)
+    with pytest.raises(ValueError):
+        config.set("hardware.output_encoder.clk_hz", 4000001)
+    with pytest.raises(ValueError):
+        config.set("hardware.output_encoder.clk_hz", 10000000)
+
+
+@pytest.mark.parametrize("key", [
+    "hardware.monitoring.vdc.pin",
+    "hardware.monitoring.v10.pin",
+    "hardware.monitoring.imon_drive_pin",
+    "hardware.monitoring.imon_peel_pin",
+])
+def test_monitoring_adc_pins_must_be_gp26_to_gp29(config, key):
+    config.set(key, 26)
+    config.set(key, 29)
+    with pytest.raises(ValueError):
+        config.set(key, 25)
+    with pytest.raises(ValueError):
+        config.set(key, 30)

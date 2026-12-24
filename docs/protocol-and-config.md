@@ -368,8 +368,8 @@ On a future `CONFIG_VERSION` bump, these `KEEP_ON_UPGRADE` keys survive:
 | `motion.peel.enable` | `true` | `bool` | Run peel motor on forward feeds |
 | `motion.peel.mode` | `"torque"` | `"speed"`, `"torque"` | Current PI tension mode or fixed duty speed mode |
 | `motion.peel.pct` | `100` | `0..100` | Speed mode duty in % |
-| `motion.peel.min_pct` | `6` | `1..100` | Minimum torque-mode duty in % |
-| `motion.peel.max_pct` | `100` | `10..100` | Maximum torque-mode duty in % |
+| `motion.peel.min_pct` | `6` | `1..100` (`<= max_pct`) | Minimum torque-mode duty in % |
+| `motion.peel.max_pct` | `100` | `10..100` (`>= min_pct`) | Maximum torque-mode duty in % |
 | `motion.peel.tension_ma` | `35` | `0..400` | Net tension above speed-matched baseline in mA |
 | `motion.peel.target_ma` | `120` | `0..480` | Fallback torque target in mA |
 | `motion.peel.ff_kv` | `24` | `0..200` | Coupled drive-velocity feedforward |
@@ -398,7 +398,7 @@ On a future `CONFIG_VERSION` bump, these `KEEP_ON_UPGRADE` keys survive:
 | `hardware.output_encoder.pin_do` | `6` | `int` | Optional SSI data pin |
 | `hardware.output_encoder.pin_clk` | `7` | `int` | Optional SSI clock pin |
 | `hardware.output_encoder.pio` | `2` | `int` | PIO block for optional SSI encoder |
-| `hardware.output_encoder.clk_hz` | `2000000` | `100000..10000000` | SSI clock frequency in Hz |
+| `hardware.output_encoder.clk_hz` | `2000000` | `100000..4000000` | SSI clock frequency in Hz |
 | `hardware.output_encoder.invert` | `false` | `bool` | Flip output encoder direction |
 | `hardware.output_encoder.max_bad_frames` | `3` | `1..100` | Bad frame streak before fault |
 | `hardware.motors.pwm_hz` | `25000` | `5000..100000`, multiple of `5000` | Motor carrier PWM frequency in Hz. The `5 kHz` control loop runs once every whole number of PWM periods |
@@ -413,16 +413,16 @@ On a future `CONFIG_VERSION` bump, these `KEEP_ON_UPGRADE` keys survive:
 | `hardware.motors.max_ma` | `400` | `10..480` | Software ceiling below `I_TRIP` |
 | `hardware.vreg.external_dvdd` | `true` | `bool` | Disable internal `1.1 V` switcher |
 | `hardware.monitoring.vref` | `3.3` | `float` | ADC reference voltage |
-| `hardware.monitoring.vdc.pin` | `29` | `int` | `VDC` divider ADC pin |
+| `hardware.monitoring.vdc.pin` | `29` | `26..29` | `VDC` divider ADC pin |
 | `hardware.monitoring.vdc.scale` | `11.0` | `float` | `VDC` resistor divider ratio |
 | `hardware.monitoring.vdc.min_v` | `20.0` | `float` | Minimum valid rail voltage |
 | `hardware.monitoring.vdc.max_v` | `28.0` | `float` | Maximum valid rail voltage |
-| `hardware.monitoring.v10.pin` | `28` | `int` | `+10V` divider ADC pin |
+| `hardware.monitoring.v10.pin` | `28` | `26..29` | `+10V` divider ADC pin |
 | `hardware.monitoring.v10.scale` | `11.0` | `float` | `+10V` resistor divider ratio |
 | `hardware.monitoring.v10.min_v` | `8.8` | `float` | Minimum valid motor rail voltage |
 | `hardware.monitoring.v10.max_v` | `10.8` | `float` | Maximum valid motor rail voltage |
-| `hardware.monitoring.imon_drive_pin` | `27` | `int` | Drive `IPROPI` ADC pin |
-| `hardware.monitoring.imon_peel_pin` | `26` | `int` | Peel `IPROPI` ADC pin |
+| `hardware.monitoring.imon_drive_pin` | `27` | `26..29` | Drive `IPROPI` ADC pin |
+| `hardware.monitoring.imon_peel_pin` | `26` | `26..29` | Peel `IPROPI` ADC pin |
 | `hardware.led.pin_r` | `23` | `int` | Red LED GPIO pin |
 | `hardware.led.pin_g` | `24` | `int` | Green LED GPIO pin |
 | `hardware.led.pin_b` | `22` | `int` | Blue LED GPIO pin |

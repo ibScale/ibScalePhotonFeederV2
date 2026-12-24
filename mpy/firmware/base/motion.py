@@ -237,8 +237,8 @@ class Motion:
             self._c_mod.configure(tuple(self.engine_config))
 
     def load_config(self):
-        """Reload motion config from SysConfig while drive is idle."""
-        if self.moving():
+        """Reload motion config from SysConfig while drive and peel are idle."""
+        if self.busy():
             raise RuntimeError("motion is busy")
         self._build_engine_config()
         if self.started:
@@ -324,6 +324,10 @@ class Motion:
             int(vref * c.require("hardware.monitoring.v10.scale") * 1000 + 0.5),    # full-scale mV
             int(vref * c.require("hardware.monitoring.vdc.scale") * 1000 + 0.5),    # full-scale mV
             self.max_ma,
+            int(c.require("hardware.monitoring.imon_peel_pin")),
+            int(c.require("hardware.monitoring.imon_drive_pin")),
+            int(c.require("hardware.monitoring.v10.pin")),
+            int(c.require("hardware.monitoring.vdc.pin")),
         )
 
     def _start_sim(self):

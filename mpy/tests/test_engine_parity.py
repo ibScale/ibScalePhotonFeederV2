@@ -221,3 +221,16 @@ def test_push_back_during_settle_matches(lib, config):
     assert rig.sim.state == md.APPROACH
     assert rig.lib.get_state() == md.APPROACH
     rig.run(MOVE_TICKS)
+
+
+def test_c_engine_seeds_adc_channels_independently(lib):
+    """Slots 5 (VDC) and 7 (TEMP) populate after slot 2 (10V) on real hardware DMA startup."""
+    lib.host_init(LOOP_HZ, MAX_MA)
+    lib.host_step_raw_adc(200, 2700, 0, 0)
+    assert lib.host_v10_q4() == 2700 << 4
+    assert lib.host_vdc_q4() == 0
+    assert lib.host_temp_q4() == 0
+    lib.host_step_raw_adc(400, 2700, 2700, 880)
+    assert lib.host_v10_q4() == 2700 << 4
+    assert lib.host_vdc_q4() == 2700 << 4
+    assert lib.host_temp_q4() == 880 << 4

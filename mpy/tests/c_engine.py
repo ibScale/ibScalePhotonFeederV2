@@ -66,6 +66,17 @@ void host_step(uint32_t now_us, int32_t encoder, int32_t drive_ma, int32_t peel_
 }
 
 int32_t host_v10_mv(void) { return g_fm.v10_mv; }
+
+void host_step_raw_adc(uint32_t now_us, uint16_t v10_raw, uint16_t vdc_raw, uint16_t temp_raw) {
+    g_adc_dma_buf[2] = v10_raw;
+    g_adc_dma_buf[5] = vdc_raw;
+    g_adc_dma_buf[7] = temp_raw;
+    fm_step_5khz(now_us);
+}
+
+int32_t host_v10_q4(void) { return g_fm.v10_q4; }
+int32_t host_vdc_q4(void) { return g_fm.vdc_q4; }
+int32_t host_temp_q4(void) { return g_fm.temp_q4; }
 """
 
 

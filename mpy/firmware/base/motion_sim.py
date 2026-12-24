@@ -770,7 +770,7 @@ class SimEngine:
         self.trace_start_ms = now_ms
 
     def _trace_record(self, now_ms):
-        if self.state == IDLE and self.peel_state not in (PEEL_RUN, PEEL_POST):
+        if self.state == IDLE:
             return
         self.trace_tick += 1
         if self.trace_tick < self.trace_stride:

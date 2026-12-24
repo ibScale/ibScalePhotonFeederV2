@@ -176,8 +176,12 @@ _VALIDATORS = {
     "motion.peel.mode": _check_one_of(("speed", "torque")),
     "motion.idle": _check_one_of(("brake", "coast")),
     "hardware.encoder.pull": _check_one_of(("up", "down", "none")),
-    "hardware.output_encoder.clk_hz": _range_int(100000, 10000000),
+    "hardware.output_encoder.clk_hz": _range_int(100000, 4000000),
     "hardware.output_encoder.max_bad_frames": _range_int(1, 100),
+    "hardware.monitoring.vdc.pin": _range_int(26, 29),
+    "hardware.monitoring.v10.pin": _range_int(26, 29),
+    "hardware.monitoring.imon_drive_pin": _range_int(26, 29),
+    "hardware.monitoring.imon_peel_pin": _range_int(26, 29),
     "hardware.motors.pwm_hz": _check_motor_pwm_hz,
     "hardware.motors.imon_ohms": _range_num(10.0, 100000.0),
     "hardware.motors.imon_ua_per_a": _range_num(10.0, 100000.0),
@@ -325,6 +329,15 @@ class SysConfig:
         version = loaded.pop(VERSION_KEY, None)
         self.file_version = version if isinstance(version, int) else 0
         _merge_known(self._data, self._defaults, loaded, "", self.dropped)
+        peel = self._data.get("motion", {}).get("peel")
+        if isinstance(peel, dict) and peel.get("min_pct", 0) > peel.get("max_pct", 100):
+            dflt_peel = self._defaults["motion"]["peel"]
+            peel["min_pct"] = dflt_peel["min_pct"]
+            peel["max_pct"] = dflt_peel["max_pct"]
+            for key in ("min_pct", "max_pct"):
+                path = "motion.peel." + key
+                if path not in self.dropped:
+                    self.dropped.append(path)
         return True
 
     def save(self, path=None, force=False):
@@ -415,6 +428,10 @@ class SysConfig:
             raise TypeError("Config key '{}' is a section, not a value".format(path))
         dflt = self._node(self._defaults, path)
         validate_value(path, value, dflt)
+        if path == "motion.peel.min_pct" and value > self.require("motion.peel.max_pct"):
+            raise ValueError("motion.peel.min_pct cannot exceed motion.peel.max_pct")
+        if path == "motion.peel.max_pct" and value < self.require("motion.peel.min_pct"):
+            raise ValueError("motion.peel.max_pct cannot be below motion.peel.min_pct")
         parent[keys[-1]] = value
         if autosave:
             self.save()

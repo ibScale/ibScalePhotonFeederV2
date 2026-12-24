@@ -10,7 +10,7 @@
 #     are read-modify-write of whole rows.
 #   - The device's CRC-16 (poly 0x8005, reflected 0xA001) is sent inverted, LSB first.
 #   - Copy Scratchpad needs the TA1, TA2, E/S authorisation exactly as read back, then tPROG
-#     (10 ms) with the bus idle high, after which the device sends alternating 1s and 0s.
+#     (14 ms, >= 12 ms max) with strong pull-up, after which the device sends alternating 1s and 0s.
 #   - After the last byte of a command the slave has to queue its reply before the next read
 #     slot. The emulator needs ~40 us for that, so byte_gap_us is waited before reading.
 #
@@ -25,7 +25,7 @@ from .onewire import OneWirePIO, OneWireTimeout
 EEPROM_SIZE = 128
 ROW = 8
 FAMILY_CODE = 0x2D
-TPROG_MS = 10
+TPROG_MS = 14
 
 CMD_READ_ROM = 0x33
 CMD_SKIP_ROM = 0xCC
@@ -218,10 +218,13 @@ class DS28E07Master:
         self._check_crc16(bytes((CMD_READ_SCRATCHPAD, ta1, ta2, es)) + sp)
         if ta1 != row or ta2 != 0 or es & 0x20 or es & 0x07 != 0x07 or sp != data8:
             raise DS28E07Error("scratchpad check failed (TA %02x%02x, E/S %02x)" % (ta2, ta1, es))
-        # 3) Copy Scratchpad with the authorisation pattern, then tPROG with the bus idle
+        # 3) Copy Scratchpad with the authorisation pattern, then tPROG with strong pull-up
         self._begin(CMD_COPY_SCRATCHPAD)
         self.bus.write(bytes((ta1, ta2, es)))
-        time.sleep_ms(TPROG_MS)
+        if hasattr(self.bus, "power_hold_ms"):
+            self.bus.power_hold_ms(TPROG_MS)
+        else:
+            time.sleep_ms(TPROG_MS)
         # 4) Done: the device now sends alternating bits (0x55 or 0xAA as a byte)
         if self.bus.read_byte() not in (0x55, 0xAA):
             raise DS28E07Error("no copy-complete pattern")

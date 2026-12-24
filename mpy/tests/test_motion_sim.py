@@ -148,3 +148,33 @@ def test_board_never_runs_the_simulator(config, clock, monkeypatch):
     with pytest.raises(RuntimeError):
         m.start()
     assert not m.started
+
+
+def test_trace_stops_at_idle_and_load_config_refuses_peel_post(rig):
+    m, _enc, _s, clock = rig
+    ticks = m.mm_to_ticks(4.0)
+    assert m.feed(ticks)
+    assert _run(m, clock, 5000, until=lambda: not m.moving()), "feed never finished"
+    assert m.result == R_REACHED
+    assert m.busy()                                       # PEEL_POST is active
+    trace_at_idle = m.get_trace()
+    assert len(trace_at_idle["samples"]) > 0
+    with pytest.raises(RuntimeError, match="busy"):
+        m.load_config()
+    _run(m, clock, 300)                                   # run through PEEL_POST to PEEL_OFF
+    assert not m.busy()
+    trace_after_post = m.get_trace()
+    assert trace_after_post == trace_at_idle
+    m.load_config()                                       # allowed once peel finishes
+
+    # Manual peel also blocks load_config()
+    assert m.peel(True, 50)
+    clock.advance_ms(10)
+    m.update()
+    assert m.busy()
+    with pytest.raises(RuntimeError, match="busy"):
+        m.load_config()
+    assert m.peel(False)
+    clock.advance_ms(10)
+    m.update()
+    m.load_config()

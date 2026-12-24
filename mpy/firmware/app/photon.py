@@ -43,6 +43,7 @@ class Photon:
         self._move = _IDLE
         self._move_desc = ""
         self.ota_staging_check = None          # Optional callable -> bool (wired by GluonExtensions)
+        self.overtemp_check = None             # Optional callable -> bool (wired by create_app)
 
         # Statistics
         self.rx_ok = 0
@@ -159,6 +160,9 @@ class Photon:
         if self.ota_staging_check is not None and self.ota_staging_check():
             self.reply(from_addr, pkt_id, pkt.RESP_FAIL)
             return
+        if self.overtemp_check is not None and self.overtemp_check():
+            self.reply(from_addr, pkt_id, pkt.RESP_FAIL)
+            return
         if self.motion.moving() or self.motion.lease_owner is not None:
             self.reply(from_addr, pkt_id, pkt.RESP_FEEDING_IN_PROGRESS)
             return
@@ -206,6 +210,7 @@ class Photon:
             self.reply(from_addr, pkt_id, pkt.RESP_WRONG_FEEDER_ID, self.uuid)
             return
         self.initialized = True
+        self.last_status = pkt.RESP_OK
         if self.motion.lease_owner is None:
             self.motion.reseed()
         if self.led is not None and self._move == _IDLE:

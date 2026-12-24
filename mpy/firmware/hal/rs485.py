@@ -19,7 +19,7 @@
 #     Feeder_RP2350), PIO1 SM1 drives TX (GP0) + DE/~RE (GP2/GP3) via hardware sideset at
 #     8x baudrate. Standard 6-8 byte Photon replies fit entirely in the 8-deep JOIN_TX FIFO
 #     with zero CPU spin-wait; DE/~RE drops on the exact final stop-bit clock edge.
-#   - Shares PIO1 instruction memory with OneWirePIO (PIO1 SM0): 17 + 11 = 28 / 32 instructions.
+#   - Shares PIO1 instruction memory with OneWirePIO (PIO1 SM0): 17 + 12 = 29 / 32 instructions.
 #   - Falls back to UART.write() + txdone() when PIO TX is disabled or unavailable.
 
 from array import array
@@ -57,13 +57,13 @@ if rp2 is not None and hasattr(rp2, "asm_pio"):
         fifo_join=rp2.PIO.JOIN_TX,
     )
     def _rs485_tx_pio():
-        # 11 instructions, clocked at 8 * baudrate (1 bit = 8 cycles).
+        # 12 instructions, clocked at 8 * baudrate (1 bit = 8 cycles).
         # Sideset bits: bit 0 = DE, bit 1 = ~RE (0 = RX listening, 3 = TX driving/no echo).
         # Each TX FIFO word is (0x100 | byte) so non-blocking pull yields 0 when FIFO is empty.
-        label("idle")
-        pull(block).side(0)             # DE=0, ~RE=0; wait for first byte
-        nop().side(3)[1]                # DE=1, ~RE=1; brief driver enable settle
         wrap_target()
+        pull(block).side(0)             # DE=0, ~RE=0; wait for first byte
+        nop().side(3)[3]                # DE=1, ~RE=1; 0.5-bit driver enable settle
+        label("byte_start")
         set(pins, 0).side(3)[6]         # Start bit low (7 + 1 cycles with set y below)
         set(y, 7).side(3)               # 8 data bits
         label("bitloop")
@@ -73,7 +73,8 @@ if rp2 is not None and hasattr(rp2, "asm_pio"):
         set(x, 0).side(3)               # Value copied into OSR if FIFO is empty (cycle 5)
         pull(noblock).side(3)           # Fetch next byte or OSR <- X (0) (cycle 6)
         mov(y, osr).side(3)             # Copy to Y (cycle 7)
-        jmp(not_y, "idle").side(3)      # Empty -> drop DE/~RE on stop bit edge (cycle 8)
+        jmp(y_dec, "byte_start").side(3)# More bytes queued -> next start bit after cycle 8
+        nop().side(3)[3]                # Last byte -> hold driven stop bit 0.5 bit for slew
         wrap()
 else:
     _rs485_tx_pio = None
@@ -362,7 +363,10 @@ class RS485:
             except Exception:
                 pass
             self._tx_sm = None
-        if self._pin_de is not None:
+        if Pin is not None and self._pin_de is not None:
+            self._pin_de = Pin(self.pin_de_num, Pin.OUT, value=0)
+            self._pin_re = Pin(self.pin_re_num, Pin.OUT, value=0)
+        elif self._pin_de is not None:
             self._set_rx_mode()
         self.started = False
         self._log.debug("RS-485 shut down (driver off).")

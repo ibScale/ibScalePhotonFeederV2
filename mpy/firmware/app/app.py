@@ -19,6 +19,7 @@ from ..core.logger import get_logger
 from .console import Console, ConsoleExit
 from .controls import Controls
 from .gluon_ext import GluonExtensions
+from . import packetizer as pkt
 from .photon import Photon
 
 
@@ -103,6 +104,9 @@ class FeederApp:
         if self.config.save_pending and self.config.flush_pending():
             self._log.info("Deferred config save written")
 
+    def is_overtemp(self):
+        return self.sensors is not None and self.sensors.read_temp() >= self.temp_max
+
     def _on_heartbeat(self):
         """Supply, temperature, output encoder, and Core 1 liveness checks."""
         faults = []
@@ -139,8 +143,11 @@ class FeederApp:
                 if faults:
                     self.led.set_state("fault", blink=True)
                 elif self.led.state == "fault":
-                    ready = self.photon is not None and self.photon.initialized
-                    self.led.set_state("ready" if ready else "waiting")
+                    if self.photon is not None and self.photon.last_status == pkt.RESP_COULDNT_REACH:
+                        self.led.set_state("fault", blink=False)
+                    else:
+                        ready = self.photon is not None and self.photon.initialized
+                        self.led.set_state("ready" if ready else "waiting")
         elif faults and self.led is not None and (self.led.state != "fault" or not self.led.blinking):
             self.led.set_state("fault", blink=True)
 
@@ -271,6 +278,8 @@ def create_app(ctx):
         ctx.record_started("console", console)
 
     app = FeederApp(ctx)
+    if ctx.photon is not None:
+        ctx.photon.overtemp_check = app.is_overtemp
     if ctx.photon is not None and ctx.motion is not None:
         ctx.gluon_ext = GluonExtensions(
             ctx.config,

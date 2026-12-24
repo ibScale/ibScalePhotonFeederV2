@@ -331,6 +331,7 @@ typedef struct {
     volatile uint32_t trace_tick;
     int32_t trace_origin_pos;
     uint32_t trace_start_ms;
+    volatile uint32_t trace_seq;
 } fm_engine_t;
 
 // SRAM-resident buffers and constant tables (ZERO flash references from Core 1)
@@ -684,27 +685,30 @@ static __force_inline void fm_move_done(uint32_t now_ms) {
 static __force_inline void fm_trace_reset(uint32_t now_ms, int32_t origin_pos) {
     uint32_t stride = g_fm.loop_hz / 1000u;
     if (stride == 0u) stride = 1u;
+    g_fm.trace_seq++;
+    __asm volatile ("dmb" ::: "memory");
     g_fm.trace_count = 0u;
     g_fm.trace_stride = stride;
     g_fm.trace_tick = stride - 1u;
     g_fm.trace_origin_pos = origin_pos;
     g_fm.trace_start_ms = now_ms;
+    __asm volatile ("dmb" ::: "memory");
+    g_fm.trace_seq++;
 }
 
-// Append one 16-byte sample while drive or peel is active. When all 256 slots fill (e.g. moves
+// Append one 16-byte sample while drive is active. When all 256 slots fill (e.g. moves
 // longer than 256 ms at 1 kHz), compact in place 2:1 (keep even samples) and double trace_stride
 // so the entire move stays captured in the fixed 4 KB SRAM buffer without stopping capture.
 static __force_inline void fm_trace_record(uint32_t now_ms) {
-    uint32_t active = (g_fm.state != FM_ST_IDLE) ||
-                      (g_fm.peel_state == FM_PEEL_RUN) ||
-                      (g_fm.peel_state == FM_PEEL_POST);
-    if (!active) return;
+    if (g_fm.state == FM_ST_IDLE) return;
     uint32_t tick = g_fm.trace_tick + 1u;
     if (tick < g_fm.trace_stride) {
         g_fm.trace_tick = tick;
         return;
     }
     g_fm.trace_tick = 0u;
+    g_fm.trace_seq++;
+    __asm volatile ("dmb" ::: "memory");
     uint32_t cnt = g_fm.trace_count;
     if (cnt >= FM_TRACE_CAP) {
         // Explicit 4-word copy loop so GCC never emits bl memcpy into Flash XIP
@@ -731,6 +735,8 @@ static __force_inline void fm_trace_record(uint32_t now_ms) {
     g_trace[cnt].drive_ma = (uint16_t)fm_clamp(g_fm.drive_ma, 0, 65535);
     g_trace[cnt].peel_ma = (uint16_t)fm_clamp(g_fm.peel_ma, 0, 65535);
     g_fm.trace_count = cnt + 1u;
+    __asm volatile ("dmb" ::: "memory");
+    g_fm.trace_seq++;
 }
 
 // Execute one Core 0 mailbox command atomically inside Core 1's 5 kHz loop.
@@ -882,11 +888,17 @@ static void __no_inline_not_in_flash_func(fm_step_5khz)(uint32_t now_us) {
     int32_t s_tmp = ((int32_t)g_adc_dma_buf[7]) << 4;
     if (g_fm.v10_q4 == 0 && s_v10 > 0) {
         g_fm.v10_q4 = s_v10;
-        g_fm.vdc_q4 = s_vdc;
-        g_fm.temp_q4 = s_tmp;
     } else {
         g_fm.v10_q4 += (s_v10 - g_fm.v10_q4) >> 2;
+    }
+    if (g_fm.vdc_q4 == 0 && s_vdc > 0) {
+        g_fm.vdc_q4 = s_vdc;
+    } else {
         g_fm.vdc_q4 += (s_vdc - g_fm.vdc_q4) >> 2;
+    }
+    if (g_fm.temp_q4 == 0 && s_tmp > 0) {
+        g_fm.temp_q4 = s_tmp;
+    } else {
         g_fm.temp_q4 += (s_tmp - g_fm.temp_q4) >> 2;
     }
     g_fm.v10_mv = (int32_t)(((uint32_t)(g_fm.v10_q4 >> 4) * g_fm.v10_full_mv) / 4095u);
@@ -1504,12 +1516,22 @@ static mp_obj_t fm_init(mp_obj_t tuple_obj) {
         g_fm.last_edge_pos = sp;
     }
 
+    // Optional ADC monitoring pin args (indices 20..23); default to GP26..GP29.
+    uint32_t pin_peel = (len > 20) ? (uint32_t)mp_obj_get_int(items[20]) : 26u;
+    uint32_t pin_drv  = (len > 21) ? (uint32_t)mp_obj_get_int(items[21]) : 27u;
+    uint32_t pin_v10  = (len > 22) ? (uint32_t)mp_obj_get_int(items[22]) : 28u;
+    uint32_t pin_vdc  = (len > 23) ? (uint32_t)mp_obj_get_int(items[23]) : 29u;
+    if (pin_peel < 26u || pin_peel > 29u || pin_drv < 26u || pin_drv > 29u ||
+        pin_v10 < 26u || pin_v10 > 29u || pin_vdc < 26u || pin_vdc > 29u) {
+        mp_raise_ValueError(MP_ERROR_TEXT("ADC monitoring pins must be GP26..GP29"));
+    }
+
     // Configure ADC + 2-channel endless DMA ring (PWM midpoint triggered)
     adc_init();
-    adc_gpio_init(26);
-    adc_gpio_init(27);
-    adc_gpio_init(28);
-    adc_gpio_init(29);
+    adc_gpio_init(pin_peel);
+    adc_gpio_init(pin_drv);
+    adc_gpio_init(pin_v10);
+    adc_gpio_init(pin_vdc);
     adc_set_temp_sensor_enabled(true);
     adc_set_clkdiv(0.0f);
     adc_run(false);
@@ -1517,7 +1539,11 @@ static mp_obj_t fm_init(mp_obj_t tuple_obj) {
     adc_fifo_setup(true, true, 1, false, false);
     adc_fifo_drain();
 
-    static const uint8_t ch_seq[8] = { 0, 1, 2, 0, 1, 3, 0, 4 };
+    const uint8_t ch_seq[8] = {
+        (uint8_t)(pin_peel - 26u), (uint8_t)(pin_drv - 26u), (uint8_t)(pin_v10 - 26u),
+        (uint8_t)(pin_peel - 26u), (uint8_t)(pin_drv - 26u), (uint8_t)(pin_vdc - 26u),
+        (uint8_t)(pin_peel - 26u), 4u,
+    };
     for (int i = 0; i < 8; i++) {
         g_adc_dma_buf[i] = 0u;
         g_adc_cs_cmds[i] = ((uint32_t)ch_seq[i] << ADC_CS_AINSEL_LSB) |
@@ -1559,13 +1585,14 @@ static mp_obj_t fm_init(mp_obj_t tuple_obj) {
     // Start all three slices atomically so midpoint phase stays exact.
     hw_set_bits(&pwm_hw->en, all_mask);
 
-    // Wait until Core 1 sets active and completes >= 2 ticks (~400 us = 10 PWM wraps) so every
-    // slot in the 8-word PWM-midpoint DMA ADC ring buffer contains fresh hardware data on return.
+    // Wait until Core 1 sets active and completes >= 3 ticks (~600 us = 15 PWM wraps) so every
+    // slot in the 8-word PWM-midpoint DMA ADC ring buffer contains fresh hardware data and each
+    // IIR filter has seeded independently on return.
     uint32_t t0 = time_us_32();
-    while ((!g_fm.core1_active || g_fm.heart < 2u) && (time_us_32() - t0) < 20000u) {
+    while ((!g_fm.core1_active || g_fm.heart < 3u) && (time_us_32() - t0) < 20000u) {
         tight_loop_contents();
     }
-    if (!g_fm.core1_active || g_fm.heart < 2u) {
+    if (!g_fm.core1_active || g_fm.heart < 3u) {
         fm_hw_stop();
         mp_raise_msg(&mp_type_RuntimeError, MP_ERROR_TEXT("Core 1 motion engine failed to start"));
     }
@@ -1585,6 +1612,12 @@ static mp_obj_t fm_configure(mp_obj_t tuple_obj) {
     mp_obj_get_array(tuple_obj, &len, &it);
     if (len < 54) {
         mp_raise_ValueError(MP_ERROR_TEXT("expected 54 control config ints"));
+    }
+    if (g_fm.core1_active && (g_fm.pub_state != FM_ST_IDLE ||
+        g_fm.pub_peel_state == FM_PEEL_RUN ||
+        g_fm.pub_peel_state == FM_PEEL_POST ||
+        g_fm.pub_peel_state == FM_PEEL_MANUAL)) {
+        mp_raise_msg(&mp_type_RuntimeError, MP_ERROR_TEXT("motion is busy"));
     }
     g_fm.v_max_tps = mp_obj_get_int(it[0]);
     g_fm.v_land_tps = mp_obj_get_int(it[1]);
@@ -1765,13 +1798,34 @@ static mp_obj_t fm_read_out_enc(mp_obj_t buf_obj) {
 static MP_DEFINE_CONST_FUN_OBJ_1(fm_read_out_enc_obj, fm_read_out_enc);
 
 static mp_obj_t fm_get_trace(void) {
-    __asm volatile ("dmb" ::: "memory");
-    uint32_t cnt = g_fm.trace_count;
-    if (cnt > FM_TRACE_CAP) cnt = FM_TRACE_CAP;
-    uint32_t period_us = g_fm.trace_stride * g_fm.period_us;
+    fm_trace_sample_t *snap = m_new(fm_trace_sample_t, FM_TRACE_CAP);
+    uint32_t cnt = 0u;
+    uint32_t stride = g_fm.trace_stride;
+    for (int attempt = 0; attempt < 8; attempt++) {
+        uint32_t t0 = time_us_32();
+        uint32_t s1 = g_fm.trace_seq;
+        while ((s1 & 1u) && (time_us_32() - t0) < 50u) {
+            tight_loop_contents();
+            s1 = g_fm.trace_seq;
+        }
+        __asm volatile ("dmb" ::: "memory");
+        cnt = g_fm.trace_count;
+        if (cnt > FM_TRACE_CAP) cnt = FM_TRACE_CAP;
+        stride = g_fm.trace_stride;
+        if (cnt > 0u) {
+            memcpy(snap, (const void *)g_trace, cnt * sizeof(fm_trace_sample_t));
+        }
+        __asm volatile ("dmb" ::: "memory");
+        if (g_fm.trace_seq == s1 && !(s1 & 1u)) {
+            break;
+        }
+    }
+    uint32_t period_us = stride * g_fm.period_us;
+    mp_obj_t bytes_obj = mp_obj_new_bytes((const byte *)snap, cnt * sizeof(fm_trace_sample_t));
+    m_del(fm_trace_sample_t, snap, FM_TRACE_CAP);
     mp_obj_t tup[2] = {
         MP_OBJ_NEW_SMALL_INT((mp_int_t)period_us),
-        mp_obj_new_bytes((const byte *)g_trace, cnt * sizeof(fm_trace_sample_t)),
+        bytes_obj,
     };
     return mp_obj_new_tuple(2, tup);
 }

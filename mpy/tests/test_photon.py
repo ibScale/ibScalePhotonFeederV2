@@ -182,3 +182,20 @@ def test_part_number_can_be_read_but_not_set_while_motion_is_leased(ask, feeder)
 def test_part_number_commands_are_unicast_only(ask, feeder, config, cmd):
     assert _send(feeder, pkt.BROADCAST_ADDR, cmd, b"C25804") == pkt.ERR_BROADCAST
     assert config.require("app.part_number") == ""
+
+
+@pytest.mark.parametrize("cmd", [pkt.CMD_MOVE_FEED_FORWARD, pkt.CMD_MOVE_FEED_BACKWARD])
+def test_overtemp_inhibits_moves(feeder, cmd):
+    hot = [True]
+    replies = []
+    feeder.overtemp_check = lambda: hot[0]
+    feeder.reply = lambda _to, _id, status, *data: replies.append(status)
+
+    assert _send(feeder, ADDRESS, cmd, b"\x28") == pkt.OK
+    assert replies == [pkt.RESP_FAIL]
+    assert feeder.motion.feeds == []
+
+    hot[0] = False
+    assert _send(feeder, ADDRESS, cmd, b"\x28") == pkt.OK
+    assert replies == [pkt.RESP_FAIL, pkt.RESP_OK]
+    assert len(feeder.motion.feeds) == 1
