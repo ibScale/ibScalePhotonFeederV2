@@ -25,6 +25,7 @@ from .motion_defs import (
     TRACE_CAP, TRACE_FMT, TRACE_SIZE, cdiv, clamp, is_success, peel_baseline_ma, peel_target_ma,
 )
 
+_VEL_WINDOW_US = 180            # Shortest time a speed estimate may span
 _UV_DEBOUNCE_MS = 20
 _FILM_SPINUP_MS = 30
 _FILM_MIN_MS = 15
@@ -262,8 +263,8 @@ class SimEngine:
     def _sample_position(self, now_us):
         raw = self.encoder.sample()
         dp = raw - self.last_edge_pos
-        if dp != 0:
-            dt_us = max(20, time.ticks_diff(now_us, self.last_edge_us))
+        dt_us = time.ticks_diff(now_us, self.last_edge_us)
+        if dp != 0 and dt_us >= _VEL_WINDOW_US:
             if dt_us < 250000 and -1000 < dp < 1000:
                 self.vel_tps += (cdiv(dp * 1_000_000, dt_us) - self.vel_tps) >> 2
             self.last_edge_pos = raw

@@ -175,7 +175,7 @@ Gearboxes introduce deadband when torque reverses direction. Three rules keep ev
 
 ### Velocity Estimation and Control Law
 
-`fm_sample_encoder_25khz()` records `timerawl` microseconds whenever at least one quadrature edge arrives, then filters `dp * 1e6 / dt_us` with `>> 2`. If no edge arrives for over `1.5 ms`, `fm_step_5khz()` clamps `|vel_tps|` to `1e6 / idle_us` so deceleration tracks toward zero between ticks.
+`fm_sample_encoder_25khz()` checks the encoder count every `40 µs`. Once the count has changed and at least `180 µs` (`VEL_WINDOW_US`) have passed since the last estimate, it filters `dp * 1e6 / dt_us` with `>> 2`. Edges are timed when Core 1 notices them, up to `40 µs` late, so timing single edges at cruise speed would read high. If no edge arrives for over `1.5 ms`, `fm_step_5khz()` clamps `|vel_tps|` to `1e6 / idle_us` so deceleration tracks toward zero between ticks.
 
 Motor command `u` in permille combines four terms:
 

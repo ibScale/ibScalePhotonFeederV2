@@ -485,9 +485,12 @@ static __force_inline int32_t fm_resolve_peel_target(int32_t i_base) {
 }
 
 // 25 kHz (40 us) non-blocking PIO0 quadrature FIFO drain and hybrid 1/dt velocity estimator.
-// Measuring elapsed timerawl microseconds only when at least one encoder edge arrived yields crisp
-// velocity estimates across both slow landing crawls and high-speed cruises without quantization
-// noise from fixed-window tick counting.
+// Edges are only noticed at these samples, up to 40 us late. Each estimate therefore spans at least
+// VEL_WINDOW_US between two noticed edges: timing single edges at cruise (about 59 us apart) would
+// read about 14 % high, because the average of 1/dt is larger than 1/average dt. At low speed edges
+// are further apart than the window, so every edge still gives an estimate.
+#define VEL_WINDOW_US 180u
+
 static __force_inline void fm_sample_encoder_25khz(uint32_t now_us) {
     pio_hw_t *pio = g_fm.enc_pio;
     if (pio == NULL) return;
@@ -499,9 +502,8 @@ static __force_inline void fm_sample_encoder_25khz(uint32_t now_us) {
     }
     int32_t signed_pos = (g_fm.enc_sign >= 0) ? v : -v;
     int32_t dp = signed_pos - g_fm.last_edge_pos;
-    if (dp != 0) {
-        uint32_t dt_us = now_us - g_fm.last_edge_us;
-        if (dt_us < 20u) dt_us = 20u;
+    uint32_t dt_us = now_us - g_fm.last_edge_us;
+    if (dp != 0 && dt_us >= VEL_WINDOW_US) {
         if (dt_us < 250000u && dp > -1000 && dp < 1000) {
             int32_t inst_v = (dp * 1000000) / (int32_t)dt_us;
             g_fm.vel_tps += (inst_v - g_fm.vel_tps) >> 2;
