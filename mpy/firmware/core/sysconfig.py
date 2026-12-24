@@ -101,6 +101,11 @@ def _check_uuid(v):
             raise ValueError("expected 24 hex chars, got {!r}".format(v))
 
 
+def _check_part_number(v):
+    if not isinstance(v, str) or len(v) > 64 or not all(" " <= ch <= "~" for ch in v):
+        raise ValueError("expected up to 64 printable ASCII characters, got {!r}".format(v))
+
+
 def _check_log_level(v):
     if not isinstance(v, str) or v.upper() not in ("DEBUG", "INFO", "WARN", "WARNING", "ERROR", "CRITICAL"):
         raise ValueError("expected log level name, got {!r}".format(v))
@@ -114,6 +119,7 @@ _VALIDATORS = {
     "system.temp_max_c": _range_num(30.0, 125.0),
     "app.loop_ms": _range_int(1, 500),
     "app.profile": _check_one_of(("gentle", "normal", "fast")),
+    "app.part_number": _check_part_number,
     "app.jog_mm": _range_num(0.1, 100.0),
     "app.freerun_pct": _range_int(5, 100),
     "logger.level": _check_log_level,

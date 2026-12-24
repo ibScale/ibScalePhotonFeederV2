@@ -112,7 +112,7 @@ Move commands return `0x03` with the feeder UUID when uninitialized, `0x05` whil
 
 ## 4. GluonPNP Unicast Extensions
 
-Implemented in [`app/gluon_ext.py`](../mpy/firmware/app/gluon_ext.py). Every `0xB0`–`0xBA` command is **unicast only**. Broadcasts to `0xFF` are ignored. All multi-byte fields are big-endian.
+Implemented in [`app/gluon_ext.py`](../mpy/firmware/app/gluon_ext.py). Every `0xB0`–`0xBC` command is **unicast only**. Broadcasts to `0xFF` are ignored. All multi-byte fields are big-endian.
 
 ### Command Summary
 
@@ -129,8 +129,10 @@ Implemented in [`app/gluon_ext.py`](../mpy/firmware/app/gluon_ext.py). Every `0x
 | `0xB8` | `EXT_OTA_ERASE_STAGED` | None | `EXT_OTA_INFO` payload |
 | `0xB9` | `FEEDER_GET_TELEMETRY` | None | `28 B` `>BBBBHHHhHHHHii` |
 | `0xBA` | `FEEDER_SET_CONFIG` | `10 B` `>BBBBHHH` | `28 B` `FEEDER_GET_TELEMETRY` payload |
+| `0xBB` | `FEEDER_GET_PART_NUMBER` | None | Part number, `0` to `64` ASCII bytes |
+| `0xBC` | `FEEDER_SET_PART_NUMBER` | Part number, `0` to `64` ASCII bytes | The stored part number |
 
-`0xB2`, `0xB3`, `0xB4`, `0xB7`, and `0xBA` return `0x04` if motion is busy or leased. Retrying the exact last `0xB3` chunk returns `staged_bytes` idempotently. If no chunk arrives for `60 s`, the feeder aborts staging, sets `last_error` to `4`, and accepts feeds again.
+`0xB2`, `0xB3`, `0xB4`, `0xB7`, `0xBA`, and `0xBC` return `0x04` if motion is busy or leased. Retrying the exact last `0xB3` chunk returns `staged_bytes` idempotently. If no chunk arrives for `60 s`, the feeder aborts staging, sets `last_error` to `4`, and accepts feeds again.
 
 ### `0xB0 EXT_GET_INFO` Fields
 
@@ -198,6 +200,15 @@ Total length is `10` bytes encoded as `>BBBBHHH`. Rejected with `0x05` if stagin
 | `5` | `out_scale_x100` | `u16` | `0` skips. Otherwise `100` to `65000` for `output_ticks_per_010mm * 100` |
 | `7` | `max_slip_um` | `u16` | `0xFFFF` skips. Otherwise `max_slip_mm = max_slip_um / 1000.0` |
 
+### `0xBB` / `0xBC` Loaded Part Number
+
+An identifier that external software can use to look up what is loaded in the feeder. The firmware stores it as `app.part_number` and never acts on it.
+
+- The text is the whole payload, with no length byte or terminator. Its length is `payload_len - 1`.
+- Allowed characters are printable ASCII, `0x20` to `0x7E`. An empty payload clears the part number.
+- `0xBC` saves to `/sysconfig.json` immediately, along with any other unsaved settings. It returns `0x05` and keeps the old part number if the text is not allowed, the save fails, or OTA staging is active.
+- Neither command needs the feeder to be initialized. Firmware without these commands does not reply.
+
 ### `.gpfw` v2 Native A/B Bundle Container
 
 All `.gpfw` v2 fields are little-endian. Maximum bundle size is `921584` bytes. Raw `firmware.bin` must fit inside an `896 KB` partition from `4096` to `917504` bytes.
@@ -245,7 +256,7 @@ Invalid persisted keys are dropped on boot with safe fallback to defaults. Calli
 
 On a future `CONFIG_VERSION` bump, these `KEEP_ON_UPGRADE` keys survive:
 
-- `system.device_id`, `system.slot_id`, `system.uuid`, `app.profile`
+- `system.device_id`, `system.slot_id`, `system.uuid`, `app.profile`, `app.part_number`
 - `motion.ticks_per_010mm`, `motion.output_ticks_per_010mm`, `motion.max_slip_mm`, `motion.voltage_comp`
 - `motion.trajectory.v_max_mm_s`, `v_approach_mm_s`, `accel_mm_s2`, `decel_mm_s2`, `tolerance_mm`
 - `motion.controller.ff_static_pct`, `ff_coulomb_pct`, `ff_kv`, `ff_ka`, `kp`, `ki`, `kv`
@@ -272,6 +283,7 @@ On a future `CONFIG_VERSION` bump, these `KEEP_ON_UPGRADE` keys survive:
 | `app.loop_ms` | `10` | `1..500` | Core 0 fast-tick period in ms |
 | `app.autostart` | `true` | `bool` | Start event loop automatically at boot |
 | `app.profile` | `"normal"` | `"gentle"`, `"normal"`, `"fast"` | Default feed speed profile |
+| `app.part_number` | `""` | Up to `64` printable ASCII characters | Loaded part identifier for external software. Not used by the firmware |
 | `app.jog_mm` | `2.0` | `0.1..100.0` | Button short-click jog distance in mm |
 | `app.freerun_pct` | `60` | `5..100` | Button hold free-run duty in % |
 | `app.console` | `true` | `bool` | Enable `ESC x3` USB service console |

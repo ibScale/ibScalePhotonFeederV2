@@ -106,6 +106,8 @@ Raw USB `Ctrl-C` interrupts are disabled while the console is closed so serial n
 
 Saving in `config>` defers automatically if a move is active. Changes apply live after `W` when the drive is idle.
 
+To record which part is loaded, use `E app.part_number` and then `W` in `config>`. `D app.part_number` clears it. The console header shows the current value, and external software can read or set it over [RS-485](protocol-and-config.md#0xbb--0xbc-loaded-part-number). It does not affect feeding.
+
 ---
 
 ## 4. Initial Unloaded Calibration

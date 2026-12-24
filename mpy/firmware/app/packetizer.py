@@ -37,7 +37,7 @@ CMD_IDENTIFY_FEEDER = 0xC1
 CMD_PROGRAM_FEEDER_FLOOR = 0xC2
 CMD_UNINITIALIZED_FEEDERS_RESPOND = 0xC3
 
-# --- GluonPNP RP2350 extension commands (0xB0-0xB8, unicast-only; 0xB9-0xBA live in gluon_ext.py) ---
+# --- GluonPNP RP2350 extension commands (0xB0-0xB8, unicast-only; 0xB9-0xBC live in gluon_ext.py) ---
 EXT_GET_INFO = 0xB0            # -> board_type, ext_ver, uid[8], slot, flags, free_kb(u16), vdc_mv(u16), fw(3), ver_len, ver
 EXT_OTA_INFO = 0xB1            # -> OTA slots, flags, attempts, error, sizes, CRCs, active/staged versions
 EXT_OTA_BEGIN = 0xB2           # [total_size(u32 BE), crc32(u32 BE), reserved(u8)=0] -> [target_slot, chunk_max]

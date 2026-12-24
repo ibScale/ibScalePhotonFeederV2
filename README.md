@@ -20,7 +20,7 @@ Three names appear in this repository. **`ibScalePhotonFeederV2`** is the projec
 - **[`docs/troubleshooting.md`](docs/troubleshooting.md)** — LED symptom matrix, motion result codes, supervisor faults, shop-floor issues, crash logs, and hardware A/B rollback.
 - **[`docs/hardware.md`](docs/hardware.md)** — `Feeder_RP2350` Rev `2.0.0` electrical reference. Covers power rails, `U8` RP2354A pinout, `IPROPI` math, connectors `J1`–`J6`, and test points `TP1`–`TP13`.
 - **[`docs/architecture.md`](docs/architecture.md)** — Dual-core design, zero-XIP Core 1 SRAM motion loop, PWM-midpoint DMA sampling, control laws, PIO programs, native RP2350 A/B OTA, and build instructions.
-- **[`docs/protocol-and-config.md`](docs/protocol-and-config.md)** — RS-485 Photon protocol, GluonPNP extensions `0xB0`–`0xBA`, `.gpfw` v2 bundle layout, and the complete `SysConfig` dictionary.
+- **[`docs/protocol-and-config.md`](docs/protocol-and-config.md)** — RS-485 Photon protocol, GluonPNP extensions `0xB0`–`0xBC`, `.gpfw` v2 bundle layout, and the complete `SysConfig` dictionary.
 - **[`CHANGELOG.md`](CHANGELOG.md)** — What changed in each release.
 - **[`pcb/schematic.pdf`](pcb/schematic.pdf)** and **[`pcb/ibom.html`](pcb/ibom.html)** — Exported schematic PDF and interactive HTML BOM.
 

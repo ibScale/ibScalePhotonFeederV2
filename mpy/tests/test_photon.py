@@ -6,9 +6,13 @@ import struct
 import pytest
 
 from firmware.app import packetizer as pkt
-from firmware.app.gluon_ext import FCFG_FLAG_PERSIST, FEEDER_SET_CONFIG, GluonExtensions
+from firmware.app.gluon_ext import (
+    FCFG_FLAG_PERSIST, FEEDER_GET_PART_NUMBER, FEEDER_SET_CONFIG, FEEDER_SET_PART_NUMBER,
+    GluonExtensions,
+)
 from firmware.app.photon import Photon
 from firmware.base.feeder_id import FeederId
+from firmware.core.sysconfig import SysConfig
 
 ADDRESS = 7
 
@@ -123,3 +127,58 @@ def test_slot_address_survives_a_failed_save(feeder, config, tmp_path):
 
     assert feeder.ident.set_override(9) is False
     assert feeder.address == 9                          # active now, but lost at reboot
+
+
+@pytest.fixture
+def ask(feeder, config):
+    """Send one extension command and return the feeder's (status, data)."""
+    GluonExtensions(config, feeder, feeder.motion)
+    replies = []
+    feeder.reply = lambda _to, _id, status, data=b"": replies.append((status, bytes(data)))
+
+    def _ask(cmd, payload=b""):
+        assert _send(feeder, ADDRESS, cmd, payload) == pkt.OK
+        return replies.pop()
+    return _ask
+
+
+def _saved_part_number(config):
+    fresh = SysConfig(config_path=config.config_path)
+    fresh.load()
+    return fresh.require("app.part_number")
+
+
+def test_part_number_is_stored_saved_and_cleared(ask, config):
+    assert ask(FEEDER_GET_PART_NUMBER) == (pkt.RESP_OK, b"")
+
+    longest = b"RC0603FR-0710KL / reel 42".ljust(64, b"~")
+    for part in (b"C25804", longest, b""):
+        assert ask(FEEDER_SET_PART_NUMBER, part) == (pkt.RESP_OK, part)
+        assert ask(FEEDER_GET_PART_NUMBER) == (pkt.RESP_OK, part)
+        assert _saved_part_number(config) == part.decode()
+
+
+@pytest.mark.parametrize("bad", [b"x" * 65, b"C25804\n", b"\xff\xfe", "10k\u03a9".encode()])
+def test_bad_part_number_is_refused(ask, bad):
+    ask(FEEDER_SET_PART_NUMBER, b"C25804")
+    assert ask(FEEDER_SET_PART_NUMBER, bad) == (pkt.RESP_FAIL, b"")
+    assert ask(FEEDER_GET_PART_NUMBER) == (pkt.RESP_OK, b"C25804")
+
+
+def test_part_number_is_unchanged_when_it_cannot_be_saved(ask, config, tmp_path):
+    ask(FEEDER_SET_PART_NUMBER, b"C25804")
+    _break_saving(config, tmp_path)
+    assert ask(FEEDER_SET_PART_NUMBER, b"C1644") == (pkt.RESP_FAIL, b"")
+    assert ask(FEEDER_GET_PART_NUMBER) == (pkt.RESP_OK, b"C25804")
+
+
+def test_part_number_can_be_read_but_not_set_while_motion_is_leased(ask, feeder):
+    feeder.motion.lease_owner = "console"
+    assert ask(FEEDER_SET_PART_NUMBER, b"C25804") == (pkt.RESP_FEEDING_IN_PROGRESS, b"")
+    assert ask(FEEDER_GET_PART_NUMBER) == (pkt.RESP_OK, b"")
+
+
+@pytest.mark.parametrize("cmd", [FEEDER_GET_PART_NUMBER, FEEDER_SET_PART_NUMBER])
+def test_part_number_commands_are_unicast_only(ask, feeder, config, cmd):
+    assert _send(feeder, pkt.BROADCAST_ADDR, cmd, b"C25804") == pkt.ERR_BROADCAST
+    assert config.require("app.part_number") == ""

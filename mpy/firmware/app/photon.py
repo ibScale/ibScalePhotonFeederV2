@@ -4,7 +4,7 @@
 # photon.py - Opulo/LumenPNP Photon feeder protocol node on the RS-485 bus.
 #
 # Uses PhotonRouter (O(1) dispatch, zero-alloc memoryview frames) and RS485's ThreadSafeFlag
-# for low-latency event-driven servicing. GluonPNP extensions (0xB0-0xBA) live in gluon_ext.py
+# for low-latency event-driven servicing. GluonPNP extensions (0xB0-0xBC) live in gluon_ext.py
 # and register themselves on self.router.
 
 from ..base.motion_defs import RESULT_NAMES, is_success

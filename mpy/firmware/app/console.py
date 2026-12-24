@@ -288,6 +288,7 @@ class Console:
         if ident is not None:
             self.write("UUID {}  Address {} ({})\n".format(
                 ident.uuid.hex(), ident.address, ident.source))
+        self.write("Loaded part {}\n".format(self.config.require("app.part_number") or "(not set)"))
         self.write("(RS-485 & health checks stay live while browsing)\n")
 
     async def _menu_loop(self):

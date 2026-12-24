@@ -362,7 +362,7 @@ python3 -m pytest tests
 |---|---|
 | `test_sysconfig.py` | Validation, save/reload, dropping unknown or invalid persisted keys, deferred and failed saves |
 | `test_packetizer.py` | CRC-8 against a reference implementation, router accept/reject codes, broadcast rules, burst splitting |
-| `test_photon.py` | Unicast-only commands, and the error replies when a setting or slot address can't be saved |
+| `test_photon.py` | Unicast-only commands, the loaded part number, and the error replies when a setting or slot address can't be saved |
 | `test_controls.py` | Button holds: free-run start and stop, and leaving host feeds alone |
 | `test_app.py` | Heartbeat exceptions, restarting after a crash, and the console's `W` save |
 | `test_mt6701.py` | MT6701 frame encode/decode, angle unwrapping, and CRC, field, and timeout error handling |

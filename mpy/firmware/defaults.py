@@ -21,6 +21,7 @@ KEEP_ON_UPGRADE = (
     "system.slot_id",               # Fixed bus address override (normally "eeprom")
     "system.uuid",                  # Photon feeder UUID override
     "app.profile",                  # Tuned loaded-tape speed profile
+    "app.part_number",              # Loaded part identifier
     "motion.ticks_per_010mm",       # Drive motor encoder scale (calibration)
     "motion.output_ticks_per_010mm", # Optional output-shaft encoder scale (calibration)
     "motion.max_slip_mm",           # Motor-vs-output slip limit
@@ -71,6 +72,8 @@ DEFAULT_SYSCONFIG = {
         "loop_ms": 10,          # Core 0 tick: every service's update(). Sets Photon reply latency
         "autostart": True,      # main.py runs the loop at boot; False = stop at the REPL
         "profile": "normal",    # Speed profile for this slot's parts (motion.profiles key)
+        "part_number": "",      # Loaded part, for external software to look up. The firmware only
+                                # stores it: up to 64 printable ASCII characters, "" = not set
         "jog_mm": 2.0,          # Button short click (2 mm, as the Photon reference firmware)
         "freerun_pct": 60,      # Button long press: free-run drive duty while held
         "console": True,        # ESC x3 on the USB serial port opens the console

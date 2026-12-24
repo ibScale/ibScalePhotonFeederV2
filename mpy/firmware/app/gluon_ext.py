@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Copyright (C) 2026 ibScale
 #
-# gluon_ext.py - GluonPNP unicast RS-485 extensions (0xB0-0xBA): node info, A/B OTA, telemetry.
+# gluon_ext.py - GluonPNP unicast RS-485 extensions (0xB0-0xBC): node info, A/B OTA,
+# telemetry, live config, loaded part number.
 #
 # Registered separately on Photon.router (unicast_only=True) so standard Opulo/LumenPNP Photon
 # handling in app/photon.py stays clean and decoupled.
@@ -13,6 +14,8 @@ from . import packetizer as pkt
 
 FEEDER_GET_TELEMETRY = 0xB9
 FEEDER_SET_CONFIG = 0xBA
+FEEDER_GET_PART_NUMBER = 0xBB
+FEEDER_SET_PART_NUMBER = 0xBC
 
 FEEDER_FLAG_INITIALIZED = 0x01
 FEEDER_FLAG_MOVING = 0x02
@@ -48,7 +51,7 @@ _OUT_ENC_ERR_CODES = {
 
 
 class GluonExtensions:
-    """Registers unicast-only GluonPNP OTA & feeder telemetry commands (0xB0-0xBA)."""
+    """Registers unicast-only GluonPNP OTA & feeder commands (0xB0-0xBC)."""
 
     def __init__(self, config, photon, motion, ota=None, sensors=None,
                  output_encoder=None, fault_check=None):
@@ -76,6 +79,8 @@ class GluonExtensions:
         r.register(pkt.EXT_OTA_ERASE_STAGED, self._h_ota_erase_staged, unicast_only=True)
         r.register(FEEDER_GET_TELEMETRY, self._h_feeder_telemetry, unicast_only=True)
         r.register(FEEDER_SET_CONFIG, self._h_feeder_set_config, unicast_only=True)
+        r.register(FEEDER_GET_PART_NUMBER, self._h_get_part_number, unicast_only=True)
+        r.register(FEEDER_SET_PART_NUMBER, self._h_set_part_number, unicast_only=True)
 
     def _ota_guard(self, from_addr, pkt_id, check_busy=False):
         if self.ota is None:
@@ -259,12 +264,18 @@ class GluonExtensions:
     def _h_feeder_telemetry(self, _to, from_addr, pkt_id, _cmd, _payload):
         self.photon.reply(from_addr, pkt_id, pkt.RESP_OK, self.encode_telemetry())
 
-    def _h_feeder_set_config(self, _to, from_addr, pkt_id, _cmd, payload):
+    def _config_guard(self, from_addr, pkt_id):
+        """True if settings may change now; otherwise replies with the reason."""
         if self.ota is not None and self.ota.staging_active:
             self.photon.reply(from_addr, pkt_id, pkt.RESP_FAIL)
-            return
+            return False
         if self.motion.busy() or self.motion.lease_owner is not None:
             self.photon.reply(from_addr, pkt_id, pkt.RESP_FEEDING_IN_PROGRESS)
+            return False
+        return True
+
+    def _h_feeder_set_config(self, _to, from_addr, pkt_id, _cmd, payload):
+        if not self._config_guard(from_addr, pkt_id):
             return
         if len(payload) < 10:
             self.photon.reply(from_addr, pkt_id, pkt.RESP_FAIL)
@@ -325,3 +336,27 @@ class GluonExtensions:
             self.photon.reply(from_addr, pkt_id, pkt.RESP_FAIL)     # applied live, but not saved
             return
         self.photon.reply(from_addr, pkt_id, pkt.RESP_OK, self.encode_telemetry())
+
+    # ------------------------------------------------------------------ loaded part number
+
+    def _reply_part_number(self, from_addr, pkt_id):
+        self.photon.reply(from_addr, pkt_id, pkt.RESP_OK, self.config.require("app.part_number").encode())
+
+    def _h_get_part_number(self, _to, from_addr, pkt_id, _cmd, _payload):
+        self._reply_part_number(from_addr, pkt_id)
+
+    def _h_set_part_number(self, _to, from_addr, pkt_id, _cmd, payload):
+        """Store the payload as the part number (empty clears it). Always saved, or not changed."""
+        if not self._config_guard(from_addr, pkt_id):
+            return
+        previous = self.config.require("app.part_number")
+        try:
+            self.config.set("app.part_number", bytes(payload).decode())
+        except ValueError:      # too long, or not printable ASCII
+            self.photon.reply(from_addr, pkt_id, pkt.RESP_FAIL)
+            return
+        if not self.config.save():
+            self.config.set("app.part_number", previous)
+            self.photon.reply(from_addr, pkt_id, pkt.RESP_FAIL)
+            return
+        self._reply_part_number(from_addr, pkt_id)
