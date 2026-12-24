@@ -8,9 +8,7 @@ It uses a **Raspberry Pi RP2354A** to drive the tape feed and cover-film peel mo
 
 Three names appear in this repository. **`ibScalePhotonFeederV2`** is the project, **`PhotonFeederRP2350`** is its firmware build target, and **`Feeder_RP2350`** is its KiCad project.
 
-| Front (`F.Cu`) | Back (`B.Cu`) |
-|:--:|:--:|
-| ![ibScalePhotonFeederV2 Front](FeederFront.png) | ![ibScalePhotonFeederV2 Back](FeederBack.png) |
+![ibScalePhotonFeederV2 Front](FeederFront.png)
 
 ---
 
