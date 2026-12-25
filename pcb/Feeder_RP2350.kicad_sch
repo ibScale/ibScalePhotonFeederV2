@@ -26959,7 +26959,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS_Small")
+		(lib_id "Device:D_Zener_Small")
 		(at 134.62 121.92 0)
 		(mirror y)
 		(unit 1)
@@ -26980,7 +26980,7 @@
 				)
 			)
 		)
-		(property "Value" "3V3ESD"
+		(property "Value" "PESD5V0C1ULS-QYL"
 			(at 134.62 128.016 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27001,7 +27001,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0C1ULS-Q.pdf"
 			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -27012,7 +27012,7 @@
 				)
 			)
 		)
-		(property "Description" "Bidirectional transient-voltage-suppression diode, small symbol"
+		(property "Description" "Unidirectional ESD protection diode, 5V, 0.6pF, DFN1006BD-2"
 			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -27023,7 +27023,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Texas Instruments"
+		(property "Manufacturer_Name" "Nexperia"
 			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -27034,7 +27034,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part" "TPD1E01B04DPYR"
+		(property "Manufacturer_Part" "PESD5V0C1ULS-QYL"
 			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -27067,7 +27067,7 @@
 				)
 			)
 		)
-		(property "Mouser" "595-TPD1E01B04DPYR"
+		(property "Mouser" "771-PESD5V0C1ULS-QYL"
 			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -27078,7 +27078,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C779389"
+		(property "LCSC" "C5828138"
 			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -27089,7 +27089,7 @@
 				)
 			)
 		)
-		(property "DigiKey" "296-48721-1-ND"
+		(property "DigiKey" "1727-PESD5V0C1ULS-QYLCT-ND"
 			(at 134.62 121.92 0)
 			(hide yes)
 			(show_name no)
@@ -38218,8 +38218,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS_Small")
-		(at 160.02 248.92 270)
+		(lib_id "Device:D_Zener_Small")
+		(at 160.02 248.92 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -38240,7 +38240,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3V3ESD"
+		(property "Value" "PESD5V0C1ULS-QYL"
 			(at 162.56 250.1899 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -38262,7 +38262,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0C1ULS-Q.pdf"
 			(at 160.02 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -38273,7 +38273,7 @@
 				)
 			)
 		)
-		(property "Description" "Bidirectional transient-voltage-suppression diode, small symbol"
+		(property "Description" "Unidirectional ESD protection diode, 5V, 0.6pF, DFN1006BD-2"
 			(at 160.02 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -38284,7 +38284,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Texas Instruments"
+		(property "Manufacturer_Name" "Nexperia"
 			(at 160.02 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -38295,7 +38295,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part" "TPD1E01B04DPYR"
+		(property "Manufacturer_Part" "PESD5V0C1ULS-QYL"
 			(at 160.02 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -38328,7 +38328,7 @@
 				)
 			)
 		)
-		(property "Mouser" "595-TPD1E01B04DPYR"
+		(property "Mouser" "771-PESD5V0C1ULS-QYL"
 			(at 160.02 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -38339,7 +38339,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C779389"
+		(property "LCSC" "C5828138"
 			(at 160.02 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -38350,7 +38350,7 @@
 				)
 			)
 		)
-		(property "DigiKey" "296-48721-1-ND"
+		(property "DigiKey" "1727-PESD5V0C1ULS-QYLCT-ND"
 			(at 160.02 248.92 0)
 			(hide yes)
 			(show_name no)
@@ -41622,7 +41622,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS_Small")
+		(lib_id "Device:D_Zener_Small")
 		(at 139.7 124.46 0)
 		(mirror y)
 		(unit 1)
@@ -41643,7 +41643,7 @@
 				)
 			)
 		)
-		(property "Value" "3V3ESD"
+		(property "Value" "PESD5V0C1ULS-QYL"
 			(at 139.7 120.904 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -41664,7 +41664,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0C1ULS-Q.pdf"
 			(at 139.7 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -41675,7 +41675,7 @@
 				)
 			)
 		)
-		(property "Description" "Bidirectional transient-voltage-suppression diode, small symbol"
+		(property "Description" "Unidirectional ESD protection diode, 5V, 0.6pF, DFN1006BD-2"
 			(at 139.7 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -41686,7 +41686,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Texas Instruments"
+		(property "Manufacturer_Name" "Nexperia"
 			(at 139.7 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -41697,7 +41697,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part" "TPD1E01B04DPYR"
+		(property "Manufacturer_Part" "PESD5V0C1ULS-QYL"
 			(at 139.7 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -41730,7 +41730,7 @@
 				)
 			)
 		)
-		(property "Mouser" "595-TPD1E01B04DPYR"
+		(property "Mouser" "771-PESD5V0C1ULS-QYL"
 			(at 139.7 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -41741,7 +41741,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C779389"
+		(property "LCSC" "C5828138"
 			(at 139.7 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -41752,7 +41752,7 @@
 				)
 			)
 		)
-		(property "DigiKey" "296-48721-1-ND"
+		(property "DigiKey" "1727-PESD5V0C1ULS-QYLCT-ND"
 			(at 139.7 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -44454,7 +44454,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS_Small")
+		(lib_id "Device:D_Zener_Small")
 		(at 129.54 119.38 0)
 		(mirror y)
 		(unit 1)
@@ -44475,7 +44475,7 @@
 				)
 			)
 		)
-		(property "Value" "3V3ESD"
+		(property "Value" "PESD5V0C1ULS-QYL"
 			(at 129.54 115.824 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -44496,7 +44496,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0C1ULS-Q.pdf"
 			(at 129.54 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -44507,7 +44507,7 @@
 				)
 			)
 		)
-		(property "Description" "Bidirectional transient-voltage-suppression diode, small symbol"
+		(property "Description" "Unidirectional ESD protection diode, 5V, 0.6pF, DFN1006BD-2"
 			(at 129.54 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -44518,7 +44518,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Texas Instruments"
+		(property "Manufacturer_Name" "Nexperia"
 			(at 129.54 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -44529,7 +44529,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part" "TPD1E01B04DPYR"
+		(property "Manufacturer_Part" "PESD5V0C1ULS-QYL"
 			(at 129.54 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -44562,7 +44562,7 @@
 				)
 			)
 		)
-		(property "Mouser" "595-TPD1E01B04DPYR"
+		(property "Mouser" "771-PESD5V0C1ULS-QYL"
 			(at 129.54 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -44573,7 +44573,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C779389"
+		(property "LCSC" "C5828138"
 			(at 129.54 119.38 0)
 			(hide yes)
 			(show_name no)
@@ -44584,7 +44584,7 @@
 				)
 			)
 		)
-		(property "DigiKey" "296-48721-1-ND"
+		(property "DigiKey" "1727-PESD5V0C1ULS-QYLCT-ND"
 			(at 129.54 119.38 0)
 			(hide yes)
 			(show_name no)

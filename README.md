@@ -20,6 +20,7 @@ Three names appear in this repository. **`ibScalePhotonFeederV2`** is the projec
 - **[`docs/architecture.md`](docs/architecture.md)** — Dual-core design, zero-XIP Core 1 SRAM motion loop, PWM-midpoint DMA sampling, control laws, PIO programs, native RP2350 A/B OTA, and build instructions.
 - **[`docs/protocol-and-config.md`](docs/protocol-and-config.md)** — RS-485 Photon protocol, GluonPNP extensions `0xB0`–`0xBC`, `.gpfw` v2 bundle layout, and the complete `SysConfig` dictionary.
 - **[`CHANGELOG.md`](CHANGELOG.md)** — What changed in each release.
+- **[View Schematic & PCB in Browser (KiCanvas)](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2FibScale%2FibScalePhotonFeederV2%2Ftree%2Fmain%2Fpcb)** — Interactive in-browser KiCad schematic and layout viewer.
 - **[`pcb/schematic.pdf`](pcb/schematic.pdf)** and **[`pcb/ibom.html`](pcb/ibom.html)** — Exported schematic PDF and interactive HTML BOM.
 
 ---
@@ -33,7 +34,7 @@ Three names appear in this repository. **`ibScalePhotonFeederV2`** is the projec
 - **RS-485:** `THVD1400D` transceiver with `UART0` RX and `PIO1 SM1` auto-`DE`/`~RE` TX. Uses a zero-allocation RX ring buffer with early address filtering.
 - **Power & Protection:** `24 V` rail input protected by a `0.75 A` PTC fuse, `SMAJ24A` TVS, and `SS210` reverse-polarity diode. Two `LMR51420` bucks generate `~9.85 V` for motors and `~3.33 V` for logic. A `TLV74311PDBV` LDO supplies `1.1 V` core power. USB-C powers logic for bench flashing while firmware inhibits motors below `7.5 V`.
 - **UI & Debug:** RGB status LED, `UP`, `DOWN`, and `BOOT` buttons, USB-C, and Tag-Connect SWD.
-- **PCB:** `71.55 × 80.00 mm` 4-layer board with `7628` prepreg under CERN-OHL-S-2.0. Open [`pcb/ibom.html`](pcb/ibom.html) for interactive assembly placement.
+- **PCB:** `71.55 × 80.00 mm` 4-layer board with `7628` prepreg under CERN-OHL-S-2.0. Inspect the schematic and layout in your browser with [KiCanvas](https://kicanvas.org/?github=https%3A%2F%2Fgithub.com%2FibScale%2FibScalePhotonFeederV2%2Ftree%2Fmain%2Fpcb), or open [`pcb/ibom.html`](pcb/ibom.html) for interactive assembly placement.
 
 ---
 
