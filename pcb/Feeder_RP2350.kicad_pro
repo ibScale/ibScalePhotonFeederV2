@@ -76,14 +76,24 @@
           "width": 0.0
         },
         {
-          "gap": 0.2,
+          "gap": 0.15,
           "via_gap": 0.25,
-          "width": 0.2
+          "width": 0.201
         },
         {
-          "gap": 0.2,
+          "gap": 0.15,
           "via_gap": 0.25,
-          "width": 0.3
+          "width": 0.275
+        },
+        {
+          "gap": 0.15,
+          "via_gap": 0.25,
+          "width": 0.329
+        },
+        {
+          "gap": 0.25,
+          "via_gap": 0.25,
+          "width": 0.1933
         }
       ],
       "drc_exclusions": [],
@@ -551,7 +561,7 @@
     "classes": [
       {
         "bus_width": 12,
-        "clearance": 0.1,
+        "clearance": 0.15,
         "diff_pair_gap": 0.2,
         "diff_pair_via_gap": 0.25,
         "diff_pair_width": 0.25,
@@ -569,9 +579,9 @@
         "wire_width": 6
       },
       {
-        "clearance": 0.1,
+        "clearance": 0.15,
         "diff_pair_gap": 0.15,
-        "diff_pair_width": 0.1633,
+        "diff_pair_width": 0.201,
         "microvia_diameter": 0.0,
         "microvia_drill": 0.0,
         "name": "100ohm",
@@ -581,11 +591,12 @@
         "track_width": 0.15,
         "tuning_profile": "",
         "via_diameter": 0.45,
-        "via_drill": 0.3
+        "via_drill": 0.3,
+        "diff_pair_via_gap": 0.25
       },
       {
         "bus_width": 12,
-        "clearance": 0.1,
+        "clearance": 0.15,
         "diff_pair_gap": 0.25,
         "diff_pair_width": 0.1933,
         "line_style": 0,
@@ -599,12 +610,13 @@
         "tuning_profile": "",
         "via_diameter": 0.45,
         "via_drill": 0.3,
-        "wire_width": 6
+        "wire_width": 6,
+        "diff_pair_via_gap": 0.25
       },
       {
-        "clearance": 0.1,
+        "clearance": 0.15,
         "diff_pair_gap": 0.15,
-        "diff_pair_width": 0.2598,
+        "diff_pair_width": 0.329,
         "microvia_diameter": 0.0,
         "microvia_drill": 0.0,
         "name": "85ohm",
@@ -614,11 +626,12 @@
         "track_width": 0.15,
         "tuning_profile": "",
         "via_diameter": 0.45,
-        "via_drill": 0.3
+        "via_drill": 0.3,
+        "diff_pair_via_gap": 0.25
       },
       {
         "bus_width": 12,
-        "clearance": 0.1,
+        "clearance": 0.15,
         "diff_pair_gap": 0.15,
         "diff_pair_width": 0.275,
         "line_style": 0,
@@ -632,7 +645,8 @@
         "tuning_profile": "",
         "via_diameter": 0.45,
         "via_drill": 0.3,
-        "wire_width": 6
+        "wire_width": 6,
+        "diff_pair_via_gap": 0.25
       }
     ],
     "meta": {
