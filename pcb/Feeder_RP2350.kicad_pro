@@ -998,7 +998,7 @@
       "include_excluded_from_bom": false,
       "name": "",
       "sort_asc": true,
-      "sort_field": "Value"
+      "sort_field": "Reference"
     },
     "bus_aliases": {},
     "connection_grid_size": 50.0,
@@ -1095,7 +1095,7 @@
         "uuid": "347227a4-c111-4502-b3dd-e4a4bce3fd36"
       }
     ],
-    "used_designators": "#FLG1-6,#PWR1-85,#PWR127-128,C1-49,C65,D1-11,F1,FID1-3,J1-7,L1-5,R1-41,SW1-4,TP1-13,U1-12,Y1",
+    "used_designators": "#FLG1-8,#PWR1-85,#PWR127-128,C1-49,C65,D1-12,F1,FID1-3,J1-7,L1-5,Q1,R1-41,SW1-4,TP1-13,U1-12,Y1",
     "variants": []
   },
   "sheets": [
