@@ -49,11 +49,11 @@
 	(constraint text_height (min 1.0mm)))
 
 # Impedance targets from the JLC calculator for JLC04161H-7628A.
-(rule "USB 90R diff pair (L3, refs L2/L4)"
-	(condition "A.NetClass == '90ohm' && A.Type == 'Track' && A.Layer == 'In2.Cu'")
+(rule "USB 90R diff pair (L1, ref L2)"
+	(condition "A.NetClass == '90ohm' && A.Type == 'Track' && A.Layer == 'F.Cu'")
 	(severity warning)
-	(constraint track_width (min 0.255mm) (opt 0.2631mm) (max 0.27mm))
-	(constraint diff_pair_gap (min 0.19mm) (opt 0.2mm) (max 0.21mm)))
+	(constraint track_width (min 0.265mm) (opt 0.275mm) (max 0.285mm))
+	(constraint diff_pair_gap (min 0.14mm) (opt 0.15mm) (max 0.16mm)))
 
 (rule "RS-485 120R diff pair (L1, ref L2)"
 	(condition "A.NetClass == '120ohm' && A.Type == 'Track' && A.Layer == 'F.Cu'")
